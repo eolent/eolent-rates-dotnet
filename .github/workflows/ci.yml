@@ -94,11 +94,13 @@ jobs:
 
   # Every requirement of the module's PRD has a test that names it (hub docs/prd/README.md) or is listed under "Enforced by" in the PRD.
   # The hub commit is pinned, so a change of the PRD reaches this check as a deliberate update of HUB_REF.
+  # The eolent-rates-react commit is pinned the same way, through REACT_REF.
   requirements:
     name: requirements have tests
     runs-on: ubuntu-latest
     env:
       HUB_REF: 8a97cb41910565a8e37d6fbe5f4388a36fe841df
+      REACT_REF: f7995dd4fda49772457399ef5f0e4ae258441d38
     steps:
       - uses: actions/checkout@v7
       - uses: actions/checkout@v7
@@ -114,7 +116,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: eolent/eolent-rates-react
-          ref: f7995dd4fda49772457399ef5f0e4ae258441d38
+          ref: ${{ env.REACT_REF }}
           path: react
       - name: "Rates screens (U1 to U3 and the screen side of Q1 and Q2 keep their tests in eolent-rates-react)"
         run: node hub/scripts/requirements-check.mjs hub/docs/prd/rates.md react/packages/rates/src --module rates --fail-on-missing --allow-missing L1,L2,L3,L4,L5,L6,L7,L8,S1,S2,Q3
