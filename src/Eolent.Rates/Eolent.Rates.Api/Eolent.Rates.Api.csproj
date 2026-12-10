@@ -13,7 +13,6 @@
 
   <ItemGroup>
     <EmbeddedResource Include="module.json" />
-    <EmbeddedResource Include="i18n\*.json" LogicalName="i18n/%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>

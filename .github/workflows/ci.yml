@@ -109,5 +109,5 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 22
-      - name: Rates
-        run: node hub/scripts/requirements-check.mjs hub/docs/prd/rates.md tests/Eolent.Rates.Tests --module rates
+      - name: "Rates (U1 to U3 are the screen's, enforced by the browser tests of eolent-rates-react, PRD section 11)"
+        run: node hub/scripts/requirements-check.mjs hub/docs/prd/rates.md tests/Eolent.Rates.Tests --module rates --fail-on-missing --allow-missing U1,U2,U3

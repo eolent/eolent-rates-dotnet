@@ -8,6 +8,19 @@ The C# implementation of the **Rates** add-on module of Eolent (hub [ADR 0013](h
 
 The kernel is not here: this repository uses the released `Eolent.Kernel*` packages from nuget.org (from [eolent-dotnet](https://github.com/eolent/eolent-dotnet)). Something the module needs from the kernel is a change in eolent-dotnet first, released, then taken here by raising `EolentKernelVersion`.
 
+Read the module's guide too: [`src/Eolent.Rates/AGENTS.md`](src/Eolent.Rates/AGENTS.md).
+
+## Layout
+
+```
+src/Eolent.Rates/          the module: five layer projects and the package Eolent.Rates
+tests/Eolent.Rates.Tests   its tests, the architecture rules, the data contract on real databases, the recorded answers
+openapi/rates.v1.json      the OpenAPI description (golden file; eolent-rates-react generates its types from it)
+build/                     the package checks and the release gate, as in the kernel
+```
+
+After changing an endpoint run the tests with `EOLENT_UPDATE_MANIFESTS=1`, build, run them again, then with `EOLENT_UPDATE_OPENAPI=1`, and commit both files.
+
 ## Versions
 
 One version for every package of this repository (`<Version>` in `Directory.Build.props`), and the `version` of `module.json` equals it. Eolent has one version for all of its parts (hub ADR 0024).
