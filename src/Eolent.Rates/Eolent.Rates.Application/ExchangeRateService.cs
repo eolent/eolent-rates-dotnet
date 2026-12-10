@@ -37,15 +37,10 @@ public sealed class ExchangeRateService : IExchangeRateLookup
             throw new ArgumentException($"\"{source}\" is not a source of exchange rates.", nameof(source));
         }
 
+        source ??= await SourceSetting.ReadDefaultAsync(_settings, cancellationToken).ConfigureAwait(false);
         if (source is null)
         {
-            var configured = await SourceSetting.ReadAsync(_settings, cancellationToken).ConfigureAwait(false);
-            if (configured.Count == 0)
-            {
-                return null;
-            }
-
-            source = configured[0];
+            return null;
         }
 
         return await _store.OnOrBeforeAsync(source, currency.ToUpperInvariant(), date, cancellationToken).ConfigureAwait(false);

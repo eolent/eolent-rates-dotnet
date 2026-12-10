@@ -31,7 +31,7 @@ public interface IExchangeRateLookup
 {
     /// <summary>
     /// The last rate of <paramref name="currency"/> published on or before <paramref name="day"/> in the current tenant, or null when there is none (PRD Q2). Without
-    /// <paramref name="source"/> the first source of the tenant's setting <c>Rates.Sources</c> answers.
+    /// <paramref name="source"/> the first source of the tenant's setting <c>Rates.Sources</c> answers; when the setting lists none, or names an id that is not a source, the answer is null (no rate), not an exception.
     /// </summary>
     /// <exception cref="ArgumentException"><paramref name="source"/> is not a source of the module.</exception>
     Task<ExchangeRateInfo?> FindOnOrBeforeAsync(DateOnly day, string currency, string? source = null, CancellationToken cancellationToken = default);

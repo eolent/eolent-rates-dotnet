@@ -116,6 +116,22 @@ public sealed class HttpTests
     }
 
     [Fact]
+    [Trait("requirement", "S1,Q2,Q3")]
+    public async Task With_an_unknown_id_in_the_setting_a_reader_who_names_no_source_is_told_there_is_no_rate()
+    {
+        await using var host = await LoadedAsync();
+        await host.SetAsync("Rates.Sources", "cnb,nbp", RatesHost.TenantA);
+        var client = host.Client(RatesHost.Admin);
+
+        Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync(Path("/api/v1/exchange-rates/on/2026-12-05?currency=EUR"))).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await client.GetAsync(Path("/api/v1/exchange-rates/on/2026-12-05?currency=EUR&source=cnb"))).StatusCode);
+
+        await using var scope = host.Services.CreateAsyncScope();
+        using var tenant = AmbientTenantContext.Use(RatesHost.TenantA);
+        Assert.Null(await scope.ServiceProvider.GetRequiredService<IExchangeRateLookup>().FindOnOrBeforeAsync(new DateOnly(2026, 12, 5), "EUR"));
+    }
+
+    [Fact]
     [Trait("requirement", "Q3")]
     public async Task Another_module_asks_through_the_contracts()
     {

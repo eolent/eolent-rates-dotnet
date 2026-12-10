@@ -4,6 +4,7 @@ using System.Net;
 using System.Net.Http;
 using System.Threading.Tasks;
 using Eolent.Rates.Application;
+using Eolent.Rates.Domain;
 
 namespace Eolent.Rates.Tests;
 
@@ -62,31 +63,37 @@ public sealed class LoadingTests
     }
 
     [Fact]
-    [Trait("requirement", "L3")]
-    public async Task A_later_publication_of_the_same_key_replaces_the_rate()
+    [Trait("requirement", "L3,L7")]
+    public async Task A_correction_of_a_published_list_is_not_picked_up()
     {
+        // PRD section 8: corrections of a published rate are out of scope. The published file is kept, and every later run of the same source and day reads it.
         await using var host = new RatesHost();
         var list = Bank.Recorded("cnb/2026-11-30.txt");
         host.Bank.Answers(list);
         await host.LoadCnbAsync("2026-11-30");
-        var corrected = new RatesHost();
-        await using var _ = corrected;
-
-        // The cache keeps the published file; a corrected rate reaches the rows through the next tenant that has not got it, so the upsert is shown here on a second load with an empty cache.
-        await using (var scope = Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.CreateAsyncScope(host.Services))
-        {
-            var context = (Eolent.Kernel.Data.EolentDbContext)scope.ServiceProvider.GetService(typeof(Eolent.Kernel.Data.EolentDbContext))!;
-            context.RemoveRange(context.Set<Infrastructure.FetchedFile>());
-            await context.SaveChangesAsync();
-        }
 
         host.Bank.Answers(list.Replace("|EUR|24.410", "|EUR|24.415", StringComparison.Ordinal));
+        await host.LoadCnbAsync("2026-11-30");
+        await host.LoadCnbAsync("2026-11-30", RatesHost.TenantB);
+
+        Assert.Single(host.Bank.Calls);
+        Assert.All(new[] { await host.RowsAsync(), await host.RowsAsync(RatesHost.TenantB) }, static rows => Assert.Equal(24.410m, rows.Single(static r => r.Currency == "EUR").Rate));
+        Assert.Equal(60, (await host.AuditAsync()).Count);
+    }
+
+    [Fact]
+    [Trait("requirement", "L3")]
+    public async Task A_row_of_the_same_key_is_replaced_by_the_list_not_added_again()
+    {
+        await using var host = new RatesHost();
+        host.Bank.AnswersCnbRecordings();
+        await host.SeedAsync(new ExchangeRate { Id = Guid.CreateVersion7(), Date = new DateOnly(2026, 11, 30), Source = "cnb", Currency = "EUR", Amount = 1, Rate = 1m });
+
         await host.LoadCnbAsync("2026-11-30");
 
         var rows = await host.RowsAsync();
         Assert.Equal(30, rows.Count);
-        Assert.Equal(24.415m, rows.Single(static r => r.Currency == "EUR").Rate);
-        Assert.Equal(31, (await host.AuditAsync()).Count);
+        Assert.Equal(24.410m, rows.Single(static r => r.Currency == "EUR").Rate);
     }
 
     [Theory]

@@ -51,7 +51,7 @@ public static class RatesEndpoints
             .Produces<ExchangeRateListResponse>(StatusCodes.Status200OK);
         endpoints.MapGet("/api/v1/exchange-rates/on/{date}", (Func<string, string?, string?, HttpContext, ExchangeRateService, Task<IResult>>)OnDateAsync)
             .RequirePermission(ReadPermission)
-            .EolentOperation(Module, "ratesExchangeRatesOnDate", Tenancy.TenantScoped, "ExchangeRate", "The last rate of a currency published on or before the date, with its publication date; without source the first source of the tenant answers. 404 when there is none.")
+            .EolentOperation(Module, "ratesExchangeRatesOnDate", Tenancy.TenantScoped, "ExchangeRate", "The last rate of a currency published on or before the date, with its publication date; without source the first source of the tenant answers. 404 when there is none, also when the tenant's source setting lists none or an unknown id.")
             .WithQueryParameter("currency", "string", "The currency, ISO 4217.", required: true)
             .WithQueryParameter("source", "string", "The source, cnb or ecb; without it the first source of the tenant answers.")
             .Produces<ExchangeRateResponse>(StatusCodes.Status200OK);

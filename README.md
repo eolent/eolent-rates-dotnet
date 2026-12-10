@@ -38,9 +38,11 @@ Give the application's context the module's model (`new RatesModel()` in the lis
 ## API
 
 - `GET /api/v1/exchange-rates` with `filter[date]`, `filter[source]`, `filter[currency]`, `sort=date` or `-date` (newest first by default).
-- `GET /api/v1/exchange-rates/on/{date}?currency=EUR&source=cnb`: the last rate published on or before the date; `source` defaults to the first of the tenant's sources; `404` when there is none.
+- `GET /api/v1/exchange-rates/on/{date}?currency=EUR&source=cnb`: the last rate published on or before the date; `source` defaults to the first of the tenant's sources; `404` when there is none, also when `Rates.Sources` lists no source or an unknown id.
 
 Both need `Rates.Rates.Read`. The description is [`openapi/rates.v1.json`](openapi/rates.v1.json).
+
+A published list is fetched once and kept: **a correction a source publishes later for the same day is not picked up** (out of scope, PRD section 8).
 
 ## Sources and attribution
 

@@ -143,6 +143,18 @@ public sealed class RatesHost : IAsyncDisposable
         }
     }
 
+    /// <summary>Puts a row into a tenant's table, as an earlier load would have.</summary>
+    public async Task SeedAsync(ExchangeRate rate, Guid? tenant = null)
+    {
+        await using var scope = _app.Services.CreateAsyncScope();
+        using (AmbientTenantContext.Use(tenant ?? TenantA))
+        {
+            var context = scope.ServiceProvider.GetRequiredService<EolentDbContext>();
+            context.Set<ExchangeRate>().Add(rate);
+            await context.SaveChangesAsync();
+        }
+    }
+
     /// <summary>The audit entries written so far, as the events of the outbox.</summary>
     public async Task<List<string>> AuditAsync()
     {

@@ -22,10 +22,11 @@ Published exchange rates of two sources, `cnb` and `ecb`, one copy per tenant. T
 - A tenant whose `Rates.Sources` does not name the source: the run succeeds, nothing is called.
 - The file carries the requested date: its rows are upserted by (date, source, currency); an unchanged row is not touched, so a rerun writes no audit entry.
 - Another date on a day without a publication: success, nothing stored. On a publication day: `RatesNotPublishedException`, so the attempt fails and the job retries (8 attempts, backoff `PT15M`).
+- **Corrections of a published list are not picked up** (PRD section 8, out of scope): the published file of a source and day is kept and every later run, of every tenant, reads it.
 - The cache (`rates_fetched_files`) keeps only a published file: the list of the requested day, or the earlier list on a day without a publication. Never keep anything else, or a late publication is never seen. It is not an entity and holds no tenant data.
 - A row that cannot be stored as published (more than 6 decimals, amount or rate not above 0, a currency twice) fails the whole attempt. Nothing is rounded.
 - The ECB file has the latest list only. A missed run of an earlier day that is caught up after a newer publication fails; the day's rates are not loaded.
-- `Rates.Sources` cannot be refused when it is written (the kernel has no check of setting values yet): an unknown id fails the load runs, with the id in the run's error.
+- `Rates.Sources` cannot be refused when it is written (the kernel has no check of setting values yet): an unknown id fails the load runs, with the id in the run's error. A reader who names no source is then told there is no rate (`null`, `404`).
 
 ## Adding a source
 

@@ -18,12 +18,28 @@ public static class SourceSetting
     /// <exception cref="InvalidOperationException">An id is not a source of the module.</exception>
     public static IReadOnlyList<string> Parse(string value)
     {
-        ArgumentNullException.ThrowIfNull(value);
-        var ids = value.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Distinct(StringComparer.Ordinal).ToList();
+        var ids = Split(value);
         var unknown = ids.Find(static id => !RateSources.All.Contains(id));
         return unknown is null
             ? ids
             : throw new InvalidOperationException($"The setting {Name} names the unknown source \"{unknown}\"; the sources are {string.Join(", ", RateSources.All)}.");
+    }
+
+    /// <summary>
+    /// The source that answers a reader who names none: the first one the current tenant uses, or null when it uses none or the setting names an id that is not a source. A load fails on such a setting
+    /// (<see cref="ReadAsync"/>); a reader is told there is no rate.
+    /// </summary>
+    public static async Task<string?> ReadDefaultAsync(ISettings settings, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(settings);
+        var ids = Split(await settings.GetAsync<string>(Name, null, cancellationToken).ConfigureAwait(false));
+        return ids.TrueForAll(static id => RateSources.All.Contains(id)) ? ids.FirstOrDefault() : null;
+    }
+
+    private static List<string> Split(string value)
+    {
+        ArgumentNullException.ThrowIfNull(value);
+        return value.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Distinct(StringComparer.Ordinal).ToList();
     }
 
     /// <summary>The sources of the current tenant.</summary>

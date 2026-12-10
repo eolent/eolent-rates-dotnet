@@ -108,7 +108,7 @@
       "operationId": "ratesExchangeRatesOnDate",
       "method": "GET",
       "path": "/api/v1/exchange-rates/on/{date}",
-      "description": "The last rate of a currency published on or before the date, with its publication date; without source the first source of the tenant answers. 404 when there is none.",
+      "description": "The last rate of a currency published on or before the date, with its publication date; without source the first source of the tenant answers. 404 when there is none, also when the tenant's source setting lists none or an unknown id.",
       "permission": "Rates.Rates.Read",
       "tenancy": "tenantScoped",
       "entity": "ExchangeRate"
