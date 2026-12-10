@@ -111,3 +111,9 @@ jobs:
           node-version: 22
       - name: "Rates (U1 to U3 are the screen's, enforced by the browser tests of eolent-rates-react, PRD section 11)"
         run: node hub/scripts/requirements-check.mjs hub/docs/prd/rates.md tests/Eolent.Rates.Tests --module rates --fail-on-missing --allow-missing U1,U2,U3
+      - uses: actions/checkout@v7
+        with:
+          repository: eolent/eolent-rates-react
+          path: react
+      - name: "Rates screens (U1 to U3 and the screen side of Q1 and Q2 keep their tests in eolent-rates-react)"
+        run: node hub/scripts/requirements-check.mjs hub/docs/prd/rates.md react/packages/rates/src --module rates --fail-on-missing --allow-missing L1,L2,L3,L4,L5,L6,L7,L8,S1,S2,Q3
