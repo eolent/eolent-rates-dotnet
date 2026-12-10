@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Eolent.Rates.Api</RootNamespace>
+    <Description>The Rates module: its manifest, its registration, its jobs and its operations.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Eolent.Kernel.AspNetCore" />
+    <PackageReference Include="Eolent.Kernel" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="module.json" />
+    <EmbeddedResource Include="i18n\*.json" LogicalName="i18n/%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Eolent.Rates.Application\Eolent.Rates.Application.csproj" />
+    <ProjectReference Include="..\Eolent.Rates.Contracts\Eolent.Rates.Contracts.csproj" />
+    <ProjectReference Include="..\Eolent.Rates.Infrastructure\Eolent.Rates.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>
