@@ -114,6 +114,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: eolent/eolent-rates-react
+          ref: f7995dd4fda49772457399ef5f0e4ae258441d38
           path: react
       - name: "Rates screens (U1 to U3 and the screen side of Q1 and Q2 keep their tests in eolent-rates-react)"
         run: node hub/scripts/requirements-check.mjs hub/docs/prd/rates.md react/packages/rates/src --module rates --fail-on-missing --allow-missing L1,L2,L3,L4,L5,L6,L7,L8,S1,S2,Q3
