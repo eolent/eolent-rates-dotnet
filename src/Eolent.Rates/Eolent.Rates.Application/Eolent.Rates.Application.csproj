@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Eolent.Rates.Application</RootNamespace>
+    <Description>Use cases of the Rates module.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Eolent.Kernel" />
+    <ProjectReference Include="..\Eolent.Rates.Contracts\Eolent.Rates.Contracts.csproj" />
+    <ProjectReference Include="..\Eolent.Rates.Domain\Eolent.Rates.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

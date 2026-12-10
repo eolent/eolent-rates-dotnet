@@ -1,0 +1,15 @@
+{
+  "manifestVersion": "0.2",
+  "name": "rates",
+  "version": "0.2.0-alpha.7",
+  "displayName": "Rates",
+  "description": "Published exchange rates of the Czech National Bank and the European Central Bank (PRD docs/prd/rates.md in the hub).",
+  "permissions": [],
+  "localization": {
+    "defaultCulture": "en",
+    "resources": [
+      "i18n/en.json",
+      "i18n/cs.json"
+    ]
+  }
+}
