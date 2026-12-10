@@ -32,6 +32,20 @@ public sealed class ArchitectureTests
     [Fact]
     public void No_layer_project_references_a_banned_package() => Assert.Empty(Rules.Packages(Graph, RulesFolder));
 
+    [Theory]
+    [InlineData("Domain", typeof(Domain.ExchangeRate))]
+    [InlineData("Contracts", typeof(Contracts.IExchangeRateLookup))]
+    [InlineData("Application", typeof(Application.RatesLoader))]
+    [InlineData("Infrastructure", typeof(Infrastructure.RatesModel))]
+    [InlineData("Api", typeof(Api.RatesModule))]
+    public void The_compiled_types_of_a_layer_use_no_banned_namespace(string layer, Type typeOfLayer)
+    {
+        ArgumentNullException.ThrowIfNull(typeOfLayer);
+        var banned = LayerRules.Load(RulesFolder, layer);
+        Assert.NotEmpty(banned);
+        Assert.Empty(TypeRules.Violations(typeOfLayer.Assembly, banned));
+    }
+
     [Fact]
     public void Every_layer_project_is_in_the_graph()
     {

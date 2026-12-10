@@ -11,6 +11,61 @@
           "Microsoft.CodeAnalysis.BannedApiAnalyzers": "5.6.0"
         }
       },
+      "Eolent.Audit": {
+        "type": "Direct",
+        "requested": "[0.2.0-alpha.7, )",
+        "resolved": "0.2.0-alpha.7",
+        "contentHash": "HQ1TQMBkIN4kStf0wedWic30yTfcKrOKLOsP+w2g5scolc25f+Pbyxf0vHtEIm2yoQhZoYIxT5hwlF+r8rP6og==",
+        "dependencies": {
+          "Cronos": "0.13.0",
+          "Eolent.Audit.Api": "0.2.0-alpha.7",
+          "Eolent.Audit.Application": "0.2.0-alpha.7",
+          "Eolent.Audit.Domain": "0.2.0-alpha.7",
+          "Eolent.Audit.Infrastructure": "0.2.0-alpha.7",
+          "LateApexEarlySpeed.Json.Schema": "5.0.0",
+          "MessageFormat": "8.0.0",
+          "Microsoft.AspNetCore.Authentication.JwtBearer": "10.0.15",
+          "Microsoft.EntityFrameworkCore": "10.0.15",
+          "Microsoft.EntityFrameworkCore.Relational": "10.0.15",
+          "Microsoft.Extensions.Configuration": "10.0.15",
+          "Microsoft.Extensions.Configuration.Binder": "10.0.15",
+          "Microsoft.Extensions.DependencyInjection": "11.0.0",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.0",
+          "Microsoft.Extensions.Hosting.Abstractions": "10.0.15",
+          "Microsoft.Extensions.Http": "10.0.15",
+          "Microsoft.Extensions.Logging": "10.0.15",
+          "Microsoft.Extensions.Logging.Abstractions": "11.0.0",
+          "PublicHoliday": "4.0.2"
+        }
+      },
+      "Eolent.Jobs": {
+        "type": "Direct",
+        "requested": "[0.2.0-alpha.7, )",
+        "resolved": "0.2.0-alpha.7",
+        "contentHash": "wk0NvjXwghnctc95C3IR4m9QRpZzw6RcCFKzpLsrH154vY+OTB1t7SZdrp2cz7FVpNMR0+T+fa2+i6yF5l4jlQ==",
+        "dependencies": {
+          "Cronos": "0.13.0",
+          "Eolent.Jobs.Api": "0.2.0-alpha.7",
+          "Eolent.Jobs.Application": "0.2.0-alpha.7",
+          "Eolent.Jobs.Domain": "0.2.0-alpha.7",
+          "Eolent.Jobs.Infrastructure": "0.2.0-alpha.7",
+          "FluentValidation": "12.2.0",
+          "LateApexEarlySpeed.Json.Schema": "5.0.0",
+          "MessageFormat": "8.0.0",
+          "Microsoft.AspNetCore.Authentication.JwtBearer": "10.0.15",
+          "Microsoft.EntityFrameworkCore": "10.0.15",
+          "Microsoft.EntityFrameworkCore.Relational": "10.0.15",
+          "Microsoft.Extensions.Configuration": "10.0.15",
+          "Microsoft.Extensions.Configuration.Binder": "10.0.15",
+          "Microsoft.Extensions.DependencyInjection": "11.0.0",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.0",
+          "Microsoft.Extensions.Hosting.Abstractions": "10.0.15",
+          "Microsoft.Extensions.Http": "10.0.15",
+          "Microsoft.Extensions.Logging": "10.0.15",
+          "Microsoft.Extensions.Logging.Abstractions": "11.0.0",
+          "PublicHoliday": "4.0.2"
+        }
+      },
       "Eolent.Kernel.Testing": {
         "type": "Direct",
         "requested": "[0.2.0-alpha.7, )",
@@ -213,6 +268,180 @@
           "Docker.DotNet.Enhanced.Handler.Abstractions": "4.3.3"
         }
       },
+      "Eolent.Audit.Api": {
+        "type": "Transitive",
+        "resolved": "0.2.0-alpha.7",
+        "contentHash": "Z9vaLpasRAY363o+M6XlMs1rPMUcTR76jjfC5+1BzEmSbPj5qr6PwnQJyLF98p4HhRuXJMOsNykj/jAcbPbP1Q==",
+        "dependencies": {
+          "Cronos": "0.13.0",
+          "Eolent.Audit.Application": "0.2.0-alpha.7",
+          "Eolent.Audit.Infrastructure": "0.2.0-alpha.7",
+          "Eolent.Kernel": "0.2.0-alpha.7",
+          "Eolent.Kernel.AspNetCore": "0.2.0-alpha.7",
+          "LateApexEarlySpeed.Json.Schema": "5.0.0",
+          "MessageFormat": "8.0.0",
+          "Microsoft.AspNetCore.Authentication.JwtBearer": "10.0.15",
+          "Microsoft.EntityFrameworkCore": "10.0.15",
+          "Microsoft.EntityFrameworkCore.Relational": "10.0.15",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.0",
+          "Microsoft.Extensions.Logging.Abstractions": "11.0.0",
+          "PublicHoliday": "4.0.2"
+        }
+      },
+      "Eolent.Audit.Application": {
+        "type": "Transitive",
+        "resolved": "0.2.0-alpha.7",
+        "contentHash": "1kqEXQzzPOxGSIfHVpFRf+WNTqlyG43VzJsHvAI2Q4/6LuRBrqwHby+jNl+rBmzg6QJn5vSP+/My4HgMuan9hw==",
+        "dependencies": {
+          "Cronos": "0.13.0",
+          "Eolent.Audit.Domain": "0.2.0-alpha.7",
+          "Eolent.Kernel": "0.2.0-alpha.7",
+          "LateApexEarlySpeed.Json.Schema": "5.0.0",
+          "MessageFormat": "8.0.0",
+          "Microsoft.Extensions.Configuration": "10.0.15",
+          "Microsoft.Extensions.Configuration.Binder": "10.0.15",
+          "Microsoft.Extensions.DependencyInjection": "11.0.0",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.0",
+          "Microsoft.Extensions.Hosting.Abstractions": "10.0.15",
+          "Microsoft.Extensions.Http": "10.0.15",
+          "Microsoft.Extensions.Logging": "10.0.15",
+          "Microsoft.Extensions.Logging.Abstractions": "11.0.0",
+          "PublicHoliday": "4.0.2"
+        }
+      },
+      "Eolent.Audit.Domain": {
+        "type": "Transitive",
+        "resolved": "0.2.0-alpha.7",
+        "contentHash": "75Vhi5cg4lt5HMcnd0iUXyd8B7m1w1Yj5wWOC145tDvnOoXwFp+N5hntF7bG3mfjaDe8JDjkfxDHMX+FAPdQJg==",
+        "dependencies": {
+          "Cronos": "0.13.0",
+          "Eolent.Kernel": "0.2.0-alpha.7",
+          "LateApexEarlySpeed.Json.Schema": "5.0.0",
+          "MessageFormat": "8.0.0",
+          "Microsoft.Extensions.Configuration": "10.0.15",
+          "Microsoft.Extensions.Configuration.Binder": "10.0.15",
+          "Microsoft.Extensions.DependencyInjection": "11.0.0",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.0",
+          "Microsoft.Extensions.Hosting.Abstractions": "10.0.15",
+          "Microsoft.Extensions.Http": "10.0.15",
+          "Microsoft.Extensions.Logging": "10.0.15",
+          "Microsoft.Extensions.Logging.Abstractions": "11.0.0",
+          "PublicHoliday": "4.0.2"
+        }
+      },
+      "Eolent.Audit.Infrastructure": {
+        "type": "Transitive",
+        "resolved": "0.2.0-alpha.7",
+        "contentHash": "gZmetJARwGK9XnrXJvdait8xYO42kpjkBNPdKi9gR6g+xA02G7mX0YiWkndS5bM5cpU2BYBF5zOBvC+x6Wlj5Q==",
+        "dependencies": {
+          "Cronos": "0.13.0",
+          "Eolent.Audit.Application": "0.2.0-alpha.7",
+          "Eolent.Audit.Domain": "0.2.0-alpha.7",
+          "Eolent.Kernel.Data": "0.2.0-alpha.7",
+          "LateApexEarlySpeed.Json.Schema": "5.0.0",
+          "MessageFormat": "8.0.0",
+          "Microsoft.EntityFrameworkCore": "10.0.15",
+          "Microsoft.EntityFrameworkCore.Relational": "10.0.15",
+          "Microsoft.Extensions.Configuration": "10.0.15",
+          "Microsoft.Extensions.Configuration.Binder": "10.0.15",
+          "Microsoft.Extensions.DependencyInjection": "11.0.0",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.0",
+          "Microsoft.Extensions.Hosting.Abstractions": "10.0.15",
+          "Microsoft.Extensions.Http": "10.0.15",
+          "Microsoft.Extensions.Logging": "10.0.15",
+          "Microsoft.Extensions.Logging.Abstractions": "11.0.0",
+          "PublicHoliday": "4.0.2"
+        }
+      },
+      "Eolent.Jobs.Api": {
+        "type": "Transitive",
+        "resolved": "0.2.0-alpha.7",
+        "contentHash": "5osZgtLRnrTTKOpyZ+ezM8PE1EuaRuFBpVHWxVdaLxRU9nu/smj7SQjjBxC6pj1g72bWLoI2BZsviIWDCEOxNg==",
+        "dependencies": {
+          "Cronos": "0.13.0",
+          "Eolent.Jobs.Application": "0.2.0-alpha.7",
+          "Eolent.Jobs.Infrastructure": "0.2.0-alpha.7",
+          "Eolent.Kernel": "0.2.0-alpha.7",
+          "Eolent.Kernel.AspNetCore": "0.2.0-alpha.7",
+          "FluentValidation": "12.2.0",
+          "LateApexEarlySpeed.Json.Schema": "5.0.0",
+          "MessageFormat": "8.0.0",
+          "Microsoft.AspNetCore.Authentication.JwtBearer": "10.0.15",
+          "Microsoft.EntityFrameworkCore": "10.0.15",
+          "Microsoft.EntityFrameworkCore.Relational": "10.0.15",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.0",
+          "Microsoft.Extensions.Logging.Abstractions": "11.0.0",
+          "PublicHoliday": "4.0.2"
+        }
+      },
+      "Eolent.Jobs.Application": {
+        "type": "Transitive",
+        "resolved": "0.2.0-alpha.7",
+        "contentHash": "kYYg8yPc3SPnqbRpSSv1uCOiqE8BBOE255YokkQLUnXkdVC9CK29YB38u5dRfQR/4GMO4twXMLMrueuoxko1Ag==",
+        "dependencies": {
+          "Cronos": "0.13.0",
+          "Eolent.Jobs.Domain": "0.2.0-alpha.7",
+          "Eolent.Kernel": "0.2.0-alpha.7",
+          "Eolent.Kernel.Validation": "0.2.0-alpha.7",
+          "FluentValidation": "12.2.0",
+          "LateApexEarlySpeed.Json.Schema": "5.0.0",
+          "MessageFormat": "8.0.0",
+          "Microsoft.Extensions.Configuration": "10.0.15",
+          "Microsoft.Extensions.Configuration.Binder": "10.0.15",
+          "Microsoft.Extensions.DependencyInjection": "11.0.0",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.0",
+          "Microsoft.Extensions.Hosting.Abstractions": "10.0.15",
+          "Microsoft.Extensions.Http": "10.0.15",
+          "Microsoft.Extensions.Logging": "10.0.15",
+          "Microsoft.Extensions.Logging.Abstractions": "11.0.0",
+          "PublicHoliday": "4.0.2"
+        }
+      },
+      "Eolent.Jobs.Domain": {
+        "type": "Transitive",
+        "resolved": "0.2.0-alpha.7",
+        "contentHash": "8QejEML6xeuQHq7kOip2LDAwYB310Wp2pf6MRcR7AmA49gXcn8VGsobBFWrakpw2PSaI3tXzi4kOPgxqGeEhkg==",
+        "dependencies": {
+          "Cronos": "0.13.0",
+          "Eolent.Kernel": "0.2.0-alpha.7",
+          "LateApexEarlySpeed.Json.Schema": "5.0.0",
+          "MessageFormat": "8.0.0",
+          "Microsoft.Extensions.Configuration": "10.0.15",
+          "Microsoft.Extensions.Configuration.Binder": "10.0.15",
+          "Microsoft.Extensions.DependencyInjection": "11.0.0",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.0",
+          "Microsoft.Extensions.Hosting.Abstractions": "10.0.15",
+          "Microsoft.Extensions.Http": "10.0.15",
+          "Microsoft.Extensions.Logging": "10.0.15",
+          "Microsoft.Extensions.Logging.Abstractions": "11.0.0",
+          "PublicHoliday": "4.0.2"
+        }
+      },
+      "Eolent.Jobs.Infrastructure": {
+        "type": "Transitive",
+        "resolved": "0.2.0-alpha.7",
+        "contentHash": "BkRDkrcycNuvZ9jC/2XvnIWnYuqtxZX5ZypxtRTvR2r+/xsKJOakd/Hf54D+Jzzudpi3BFpBUIiEcCAPduESzA==",
+        "dependencies": {
+          "Cronos": "0.13.0",
+          "Eolent.Jobs.Application": "0.2.0-alpha.7",
+          "Eolent.Jobs.Domain": "0.2.0-alpha.7",
+          "Eolent.Kernel.Data": "0.2.0-alpha.7",
+          "FluentValidation": "12.2.0",
+          "LateApexEarlySpeed.Json.Schema": "5.0.0",
+          "MessageFormat": "8.0.0",
+          "Microsoft.EntityFrameworkCore": "10.0.15",
+          "Microsoft.EntityFrameworkCore.Relational": "10.0.15",
+          "Microsoft.Extensions.Configuration": "10.0.15",
+          "Microsoft.Extensions.Configuration.Binder": "10.0.15",
+          "Microsoft.Extensions.DependencyInjection": "11.0.0",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.0",
+          "Microsoft.Extensions.Hosting.Abstractions": "10.0.15",
+          "Microsoft.Extensions.Http": "10.0.15",
+          "Microsoft.Extensions.Logging": "10.0.15",
+          "Microsoft.Extensions.Logging.Abstractions": "11.0.0",
+          "PublicHoliday": "4.0.2"
+        }
+      },
       "Eolent.Kernel.Data.PostgreSql": {
         "type": "Transitive",
         "resolved": "0.2.0-alpha.7",
@@ -258,6 +487,11 @@
           "Microsoft.Extensions.Logging.Abstractions": "11.0.0",
           "PublicHoliday": "4.0.2"
         }
+      },
+      "FluentValidation": {
+        "type": "Transitive",
+        "resolved": "12.2.0",
+        "contentHash": "DR3lFbdnKucaaj1/8zMNOACMz/64igzox1yVZSFVsLxYB5mxAB+wFP1WZ8fjwrZnbU1KA1DoMzHKYKxUfuZ4wQ=="
       },
       "LateApexEarlySpeed.Json.Schema": {
         "type": "Transitive",
@@ -1042,6 +1276,28 @@
           "Microsoft.Extensions.Hosting.Abstractions": "10.0.15",
           "Microsoft.Extensions.Http": "10.0.15",
           "Microsoft.Extensions.Http.Resilience": "10.11.1",
+          "Microsoft.Extensions.Logging": "10.0.15",
+          "Microsoft.Extensions.Logging.Abstractions": "11.0.0",
+          "PublicHoliday": "4.0.2"
+        }
+      },
+      "Eolent.Kernel.Validation": {
+        "type": "CentralTransitive",
+        "requested": "[0.2.0-alpha.7, )",
+        "resolved": "0.2.0-alpha.7",
+        "contentHash": "OvftAJ2Wu5LQwb6LXYiHZqJ2CMeNasnr5pctbmlPWBMh4H/CQs9teBBCPA2R46Ymxx1GM4kRnxxiEiZwkvU2tw==",
+        "dependencies": {
+          "Cronos": "0.13.0",
+          "Eolent.Kernel": "0.2.0-alpha.7",
+          "FluentValidation": "12.2.0",
+          "LateApexEarlySpeed.Json.Schema": "5.0.0",
+          "MessageFormat": "8.0.0",
+          "Microsoft.Extensions.Configuration": "10.0.15",
+          "Microsoft.Extensions.Configuration.Binder": "10.0.15",
+          "Microsoft.Extensions.DependencyInjection": "11.0.0",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.0",
+          "Microsoft.Extensions.Hosting.Abstractions": "10.0.15",
+          "Microsoft.Extensions.Http": "10.0.15",
           "Microsoft.Extensions.Logging": "10.0.15",
           "Microsoft.Extensions.Logging.Abstractions": "11.0.0",
           "PublicHoliday": "4.0.2"

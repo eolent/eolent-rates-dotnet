@@ -4,12 +4,114 @@
   "version": "0.2.0-alpha.7",
   "displayName": "Rates",
   "description": "Published exchange rates of the Czech National Bank and the European Central Bank (PRD docs/prd/rates.md in the hub).",
-  "permissions": [],
-  "localization": {
-    "defaultCulture": "en",
-    "resources": [
-      "i18n/en.json",
-      "i18n/cs.json"
-    ]
-  }
+  "permissions": [
+    {
+      "name": "Rates.Rates",
+      "displayName": "Exchange rates"
+    },
+    {
+      "name": "Rates.Rates.Read",
+      "displayName": "See exchange rates",
+      "parent": "Rates.Rates"
+    },
+    {
+      "name": "Rates.Jobs",
+      "displayName": "Loading of rates"
+    },
+    {
+      "name": "Rates.Jobs.Run",
+      "displayName": "Run a load of exchange rates",
+      "parent": "Rates.Jobs"
+    }
+  ],
+  "entities": [
+    {
+      "name": "ExchangeRate",
+      "description": "A rate of a currency as a source published it, one copy per tenant.",
+      "tenancy": "tenantScoped",
+      "auditing": true
+    }
+  ],
+  "settings": [
+    {
+      "name": "Rates.Sources",
+      "displayName": "Sources",
+      "description": "The sources the tenant uses, a comma-separated list of cnb and ecb. A load fails while the list names anything else.",
+      "valueType": "string",
+      "default": "cnb",
+      "scope": "tenant"
+    },
+    {
+      "name": "Rates.Cnb.BaseAddress",
+      "displayName": "ČNB address",
+      "description": "The base address of the ČNB daily list.",
+      "valueType": "string",
+      "default": "https://www.cnb.cz/",
+      "scope": "global"
+    },
+    {
+      "name": "Rates.Ecb.BaseAddress",
+      "displayName": "ECB address",
+      "description": "The base address of the ECB reference rates.",
+      "valueType": "string",
+      "default": "https://www.ecb.europa.eu/",
+      "scope": "global"
+    }
+  ],
+  "jobs": [
+    {
+      "name": "Rates.Cnb.Load",
+      "displayName": "Load ČNB exchange rates",
+      "schedule": {
+        "cron": "0 15 * * 1-5",
+        "timeZone": "Europe/Prague",
+        "calendar": "workingDays:CZ"
+      },
+      "tenancy": "perTenant",
+      "timeout": "PT5M",
+      "retry": {
+        "maxAttempts": 8,
+        "backoff": "PT15M"
+      },
+      "missedRuns": "runOnce",
+      "runPermission": "Rates.Jobs.Run"
+    },
+    {
+      "name": "Rates.Ecb.Load",
+      "displayName": "Load ECB exchange rates",
+      "schedule": {
+        "cron": "30 16 * * 1-5",
+        "timeZone": "Europe/Berlin",
+        "calendar": "targetDays"
+      },
+      "tenancy": "perTenant",
+      "timeout": "PT5M",
+      "retry": {
+        "maxAttempts": 8,
+        "backoff": "PT15M"
+      },
+      "missedRuns": "runOnce",
+      "runPermission": "Rates.Jobs.Run"
+    }
+  ],
+  "operations": [
+    {
+      "operationId": "ratesExchangeRatesList",
+      "method": "GET",
+      "path": "/api/v1/exchange-rates",
+      "description": "The published exchange rates of the current tenant, newest first; filter[date], filter[source] and filter[currency] narrow them. Source: the CNB; European Central Bank rates are for information, not for transactions.",
+      "permission": "Rates.Rates.Read",
+      "tenancy": "tenantScoped",
+      "entity": "ExchangeRate"
+    },
+    {
+      "operationId": "ratesExchangeRatesOnDate",
+      "method": "GET",
+      "path": "/api/v1/exchange-rates/on/{date}",
+      "description": "The last rate of a currency published on or before the date, with its publication date; without source the first source of the tenant answers. 404 when there is none, also when the tenant's source setting lists none or an unknown id.",
+      "permission": "Rates.Rates.Read",
+      "tenancy": "tenantScoped",
+      "entity": "ExchangeRate"
+    }
+  ]
 }

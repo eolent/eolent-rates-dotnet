@@ -1,0 +1,15 @@
+# Eolent.Rates
+
+> The Rates module of Eolent. Published exchange rates of the Czech National Bank and the European Central Bank, loaded by a scheduled job per tenant, with "the rate of a currency on a date".
+
+## Contract
+
+- [Manifest](Eolent.Rates.Api/module.json): permissions, entity, settings, jobs and operations
+- [Lookup for other modules](Eolent.Rates.Contracts/ExchangeRateLookup.cs): the rate on or before a date
+
+## Docs
+
+- [Module guide](AGENTS.md): layout, how a load works, the rules that are easy to break
+- [PRD](https://github.com/eolent/eolent/blob/main/docs/prd/rates.md): what the module does, requirement by requirement
+- [ERD](https://github.com/eolent/eolent/blob/main/docs/erd/rates.md): its tables, keys and indexes
+- [Repository guide](../../AGENTS.md): versions, tests, rules

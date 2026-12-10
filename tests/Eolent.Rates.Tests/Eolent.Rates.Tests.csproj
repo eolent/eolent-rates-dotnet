@@ -21,10 +21,17 @@
     <PackageReference Include="Eolent.Kernel.Testing.Data.SqlServer" />
     <!-- The architecture rules as a library (ArchitectureTests); GeneratePathProperty gives the folder of the package, whose layer rule files are copied next to the tests. -->
     <PackageReference Include="Eolent.Architecture" GeneratePathProperty="true" />
+    <!-- The audit module (what a load writes to the audit log) and the jobs module (the scheduler over a real database): test hosts only. -->
+    <PackageReference Include="Eolent.Audit" />
+    <PackageReference Include="Eolent.Jobs" />
   </ItemGroup>
 
   <ItemGroup>
     <None Include="$(PkgEolent_Architecture)/build/layer-rules/**/BannedSymbols.txt" Link="layer-rules/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Recorded/**/*;Composed/**/*" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>
