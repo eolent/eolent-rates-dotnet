@@ -108,7 +108,7 @@ jobs:
           repository: eolent/eolent
           ref: ${{ env.HUB_REF }}
           path: hub
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - name: "Rates (U1 to U3 are the screen's, enforced by the browser tests of eolent-rates-react, PRD section 11)"
