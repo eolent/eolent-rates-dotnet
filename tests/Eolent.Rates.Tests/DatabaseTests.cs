@@ -62,7 +62,9 @@ public abstract class RatesDataContract
         services.AddSingleton<IActiveTenantList, ActiveTenants>();
         services.AddEolentData<Context>((_, options) => UseProvider(options, database));
         services.AddEolentOutbox();
-        services.AddEolentJobs();
+        // The scheduler starts at most MaxConcurrentRuns runs a tick and picks the due ones by time and then by id, which is random. When the test clock jumps a day, five runs are due at once
+        // (the ČNB and ECB loads of two tenants and the daily clean-up), so with the default of four a random one waits for the next tick and the schedule the tests assert shifts.
+        services.AddEolentJobs(static options => options.MaxConcurrentRuns = 16);
         var provider = services.BuildServiceProvider();
         using var scope = provider.CreateScope();
         scope.ServiceProvider.GetRequiredService<EolentDbContext>().Database.EnsureCreated();
