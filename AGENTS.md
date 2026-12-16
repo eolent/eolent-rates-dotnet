@@ -32,3 +32,4 @@ One version for every package of this repository (`<Version>` in `Directory.Buil
 3. Sign off every commit (`git commit -s`).
 4. Never commit secrets or personal data. Sample data uses invented names and the domains `example.com`, `*.example` and `*.test`.
 5. This repository is public. A file, test or commit message names no customer, employer, internal project or private repository, and holds no path of a machine.
+6. Before you build a new feature, check the hub's [list of planned commercial add-ons](https://github.com/eolent/eolent/blob/main/docs/free-and-commercial.md#planned-commercial-add-ons). A feature on it is not added to the open-source repositories; tell the person you work for instead (hub [ADR 0028](https://github.com/eolent/eolent/blob/main/docs/adr/0028-commercial-features-and-contributions.md)). If you cannot read the list, ask that person before you build the feature.
