@@ -58,4 +58,6 @@ dotnet test --filter "Database=sqlserver"             # and on SQL Server (Docke
 EOLENT_RATES_LIVE=1 dotnet test --filter Category=Live   # by hand only: calls the real services
 ```
 
+The live check was last run by hand on 2026-12-15 against the real CNB: the list for that day (30 rows, EUR for 1 unit) was fetched and read by `CnbRatesProvider`. It covers fetching and reading a list only, not the scheduled job, the database or the API; CI never runs it. Run it again when the CNB changes its file.
+
 See [`AGENTS.md`](AGENTS.md) and [`src/Eolent.Rates/AGENTS.md`](src/Eolent.Rates/AGENTS.md). Licence: Apache-2.0.
