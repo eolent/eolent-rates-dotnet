@@ -426,8 +426,8 @@
         "type": "Project",
         "dependencies": {
           "Eolent.Kernel": "[0.2.0-alpha.15, )",
-          "Eolent.Rates.Contracts": "[0.2.0-alpha.14, )",
-          "Eolent.Rates.Domain": "[0.2.0-alpha.14, )"
+          "Eolent.Rates.Contracts": "[0.2.0-alpha.15, )",
+          "Eolent.Rates.Domain": "[0.2.0-alpha.15, )"
         }
       },
       "eolent.rates.contracts": {
