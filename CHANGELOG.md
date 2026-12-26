@@ -4,6 +4,12 @@ Every released version of the `Eolent.Rates*` packages, newest first. While the 
 
 ## Unreleased
 
+## 0.2.0-alpha.16
+
+**Upgrade from `0.2.0-alpha.15`:** this version needs the kernel `0.2.0-alpha.16` or later in the `0.2` minor. Raise the kernel (`EolentVersion` in an application made with `dotnet new eolent-saas`) and `Eolent.Rates` to `0.2.0-alpha.16` in `Directory.Packages.props`, then restore. There is no schema change and no change to the HTTP description.
+
+- Released with every kernel release at the kernel's version (hub ADR 0024); the module itself did not change, it is built on the kernel `0.2.0-alpha.16`.
+
 ## 0.2.0-alpha.15
 
 **Upgrade from `0.2.0-alpha.14`:** this version needs the kernel `0.2.0-alpha.15` or later in the `0.2` minor. Raise the kernel (`EolentVersion` in an application made with `dotnet new eolent-saas`) and `Eolent.Rates` to `0.2.0-alpha.15` in `Directory.Packages.props`, then restore. There is no schema change and no change to the HTTP description.

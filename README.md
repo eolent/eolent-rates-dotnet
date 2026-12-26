@@ -10,7 +10,7 @@ At the same version as the kernel the application uses, with the jobs and settin
 
 ```xml
 <!-- Directory.Packages.props -->
-<PackageVersion Include="Eolent.Rates" Version="0.2.0-alpha.15" />
+<PackageVersion Include="Eolent.Rates" Version="0.2.0-alpha.16" />
 
 <!-- the host project -->
 <PackageReference Include="Eolent.Rates" />
